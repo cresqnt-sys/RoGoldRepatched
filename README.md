@@ -2,7 +2,7 @@
 
 # RoGoldRepatched
 
-This patches the RoGold extension allowing you to get the Developer Edition ($10/month or $300/lifetime) for free. Some features won't work though, refer to [features that won't work](#features-that-won't-work).
+This patches the [RoGold extension](https://chromewebstore.google.com/detail/rogold-roblox-your-way/mafcicncghogpdpaieifglifaagndbni) allowing you to get the Developer Edition ($10/month or $300/lifetime) for free. Some features won't work though, refer to [features that won't work](#features-that-wont-work).
 
 </div>
 
