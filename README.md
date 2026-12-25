@@ -8,6 +8,13 @@ This patches the [RoGold extension](https://chromewebstore.google.com/detail/rog
 
 ---
 
+> [!CAUTION]
+> **Be careful with software like this!** Patchers and "free paid extension" tools are very commonly viruses, malware, or account/cookie stealers. You should never blindly trust random executables you find online.
+>
+> **Official source:** The only official source for RoGoldRepatched is this repository (https://github.com/cresqnt-sys/RoGoldRepatched). Any repacks, mirrors, or reuploads from other sites or third parties are unofficial, outside my control, and may be tampered with or contain malware.
+>
+> This project is completely open source so you don't have to take anyone's word for it. You can read through all the code yourself in [`src/`](src/) to verify it's safe, check how the releases are built in [`.github/workflows/release.yml`](.github/workflows/release.yml), or just run it directly from source instead of using the `.exe`.
+
 ## Usage
 
 **Assuming you're not a developer, go to releases and download the latest executable.**
@@ -65,6 +72,10 @@ Basically some features are enforced by a server and can't just be patched on yo
 ## Contributing
 
 Contributions are welcome! I'm too lazy to write guidelines or whatever, but just open a PR and if I have time I'll review it.
+
+## Disclaimer
+
+This project is provided strictly for educational and research purposes only. Use it at your own risk. Modifying third-party extensions may violate their terms of service, and the author is not responsible for any issues, bans, or damages resulting from using this tool.
 
 ## License
 
