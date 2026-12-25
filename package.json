@@ -1,0 +1,16 @@
+{
+  "name": "rogoldrepatched",
+  "version": "6.7.0",
+  "type": "module",
+  "bin": {
+    "RoGoldRepatched": "src/cli.js"
+  },
+  "scripts": {
+    "patch": "node src/cli.js"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  }
+}
