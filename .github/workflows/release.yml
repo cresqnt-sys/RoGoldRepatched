@@ -91,7 +91,7 @@ jobs:
         run: |
           Copy-Item src dist/src -Recurse
           $cli = Get-Content -Raw src/cli.js
-          $cli.Replace('rl.question(prompt)', 'rl.question(prompt + "\n")') | Set-Content dist/src/cli.js
+          $cli.Replace('output: process.stdout', 'output: process.stderr, terminal: false') | Set-Content dist/src/cli.js
           $exe = "dist/RoGoldRepatched.exe"
           .\dist\thinpack.exe pack dist/src/cli.js --compression max -o $exe
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
