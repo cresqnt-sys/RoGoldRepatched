@@ -8,6 +8,9 @@ This patches the [RoGold extension](https://chromewebstore.google.com/detail/rog
 
 ---
 
+> [!TIP]
+> Did RoGoldRepatched help you? [Buy me a coffee on Ko-fi](https://ko-fi.com/cresqnt) ☕
+
 > [!CAUTION]
 > **Be careful with software like this!** Patchers and "free paid extension" tools are very commonly viruses, malware, or account/cookie stealers. You should never blindly trust random executables you find online.
 >

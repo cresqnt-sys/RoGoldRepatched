@@ -89,13 +89,16 @@ function validateTarget(raw) {
     return { ok: false, error: "No path given." };
   }
   const target = resolve(cleaned);
-  let isDir = false;
+  let stats = null;
   try {
-    isDir = statSync(target).isDirectory();
+    stats = statSync(target);
   } catch {
-    isDir = false;
+    stats = null;
   }
-  if (!isDir) {
+  if (stats?.isFile() && target.toLowerCase().endsWith(".xpi")) {
+    return { ok: true, target };
+  }
+  if (!stats?.isDirectory()) {
     return { ok: false, error: `Not a directory: ${target}` };
   }
   if (!existsSync(resolve(target, "manifest.json"))) {

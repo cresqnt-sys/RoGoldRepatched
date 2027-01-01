@@ -23,18 +23,19 @@ export const patches = [
   { file: "src/main-1.js", ...tierHelper },
   { file: "src/background.js", ...tierHelper },
   { file: "src/creatorStoreInject.js", ...tierHelper },
-  { file: "src/webPlayInject.js", ...tierHelper },
+  { file: "src/webPlayInject.js", ...tierHelper, optional: true },
   {
-    file: "src/main-deferred/chunk-753.js",
+    file: ["src/main-deferred/chunk-753.js", "src/main-*.js"],
     find: /=\["free","ultimate","developer"\],([\w$]+)=\(([\w$]+),([\w$]+)\)=>\{let ([\w$]+)=\3==="none"\?"free":\3;return ([\w$]+)\[Math\.min\(\5\.indexOf\(\2\),\5\.indexOf\(\4\)\)\]\}/,
     replace: (match) => match.replace("Math.min(", "Math.max("),
     applied: /=\["free","ultimate","developer"\],([\w$]+)=\(([\w$]+),([\w$]+)\)=>\{let ([\w$]+)=\3==="none"\?"free":\3;return ([\w$]+)\[Math\.max\(/,
   },
   {
-    file: "src/main-deferred/chunk-72.js",
+    file: ["src/main-deferred/chunk-*.js", "src/main-*.js"],
+    chunkMarker: "<span><span class=rgu-footer-rogold>",
     find: /([\w$]+)=\(0,([\w$]+)\.([\w$]+)\)\("<span><span class=rgu-footer-rogold><\/span><span class=rgu-footer-small1>(?:<\/span><span class=rgu-footer-credit>patched by <span class=rgu-footer-credit-name>cresqnt<\/span><\/span><\/span>)?"\)/,
     replace: (_, varName, modName, fnName) =>
       `${varName}=(()=>{if(!document.getElementById(${JSON.stringify(footerCreditStyleId)})){let _s=document.createElement("style");_s.id=${JSON.stringify(footerCreditStyleId)},_s.textContent=${JSON.stringify(footerCreditCss)},(document.head||document.documentElement).appendChild(_s)}return(0,${modName}.${fnName})(${JSON.stringify(footerCreditHtml)})})()`,
-    applied: (source) => source.includes(footerCreditStyleId) && source.includes(footerCreditCss),
+    applied: (source) => source.includes(footerCreditHtml) && source.includes(footerCreditStyleId) && source.includes(footerCreditCss),
   },
 ];
